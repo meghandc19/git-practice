@@ -1,0 +1,42 @@
+* { box-sizing: border-box; }
+:root { font-family: Arial, Helvetica, sans-serif; color: #171717; background: #fff; }
+body { margin: 0; min-width: 320px; background: #fff; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+.wrap { width: min(100% - 32px, 920px); margin: 0 auto; }
+.top { height: 58px; display: flex; justify-content: flex-end; align-items: center; }
+.download { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #dedede; border-radius: 5px; color: #222; background: white; font-size: 12px; text-decoration: none; }
+.download:hover { background: #f7f7f7; }
+.programs { display: flex; flex-direction: column; gap: 13px; padding: 8px 0 35px; }
+.program-row { min-height: 62px; display: flex; align-items: center; gap: 12px; border: 1px solid #e5e5e5; border-radius: 7px; padding: 10px 12px; background: #fff; }
+.serial { flex: 0 0 38px; height: 38px; border: 1px solid #dedede; border-radius: 5px; background: #fff; color: #222; font-size: 17px; font-weight: 600; display: grid; place-items: center; }
+.serial:hover, .command-number:hover { border-color: #b8d9c3; background: #f5fbf6; }
+.serial.done, .command-number.done { color: #16803d; border-color: #a9d7b7; background: #e7f6eb; }
+.command-numbers { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.command-number { position: relative; width: 29px; height: 29px; display: grid; place-items: center; border: 1px solid #e2e2e2; border-radius: 4px; background: #fff; color: #444; font-size: 11px; }
+.hover-code { position: absolute; z-index: 5; left: 50%; bottom: calc(100% + 9px); transform: translate(-50%, 4px); opacity: 0; visibility: hidden; transition: opacity .12s ease 2s, transform .12s ease 2s, visibility 0s linear 2s; pointer-events: none; width: max-content; max-width: min(420px, 75vw); overflow-wrap: anywhere; white-space: normal; padding: 9px 11px; border: 1px solid #dcdcdc; border-radius: 5px; background: #fff; color: #222; box-shadow: 0 3px 12px rgba(0,0,0,.10); font: 11px/1.45 Consolas, "Courier New", monospace; text-align: left; }
+.command-number:hover .hover-code { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.eye { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid #dedede; border-radius: 5px; color: #333; background: #fff; }
+.eye:hover { color: #16803d; border-color: #b8d9c3; background: #f5fbf6; }
+.notice { position: fixed; z-index: 20; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: calc(100vw - 28px); padding: 9px 14px; border: 1px solid #b8d9c3; border-radius: 5px; background: #f0faf3; color: #176b36; font-size: 12px; box-shadow: 0 3px 14px rgba(0,0,0,.08); }
+.overlay { position: fixed; z-index: 10; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.28); }
+.popup { width: min(650px, 100%); max-height: 86vh; display: flex; flex-direction: column; border: 1px solid #ddd; border-radius: 7px; background: #fff; box-shadow: 0 8px 35px rgba(0,0,0,.14); padding: 14px; }
+.popup-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+.popup-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.close { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #e1e1e1; border-radius: 4px; color: #333; background: #fff; }
+.all-code { overflow: auto; padding: 9px 0; }
+.code-line { min-height: 30px; display: grid; grid-template-columns: 30px minmax(0,1fr); align-items: center; border-bottom: 1px solid #f1f1f1; gap: 8px; }
+.code-line:last-child { border-bottom: 0; }
+.code-line > span { color: #999; text-align: right; font-size: 10px; }
+.code-line code { overflow-wrap: anywhere; white-space: pre-wrap; color: #222; font: 11px/1.5 Consolas, "Courier New", monospace; }
+.popup-foot { display: flex; justify-content: flex-end; border-top: 1px solid #eee; padding-top: 11px; }
+.copy-all { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #dedede; border-radius: 5px; color: #222; background: #fff; font-size: 12px; }
+.copy-all:hover { background: #f5fbf6; border-color: #b8d9c3; }
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 20px); }
+  .program-row { gap: 7px; padding: 8px; }
+  .serial { flex-basis: 32px; width: 32px; height: 34px; }
+  .command-numbers { gap: 4px; }
+  .command-number { width: 26px; height: 27px; }
+  .eye { flex-basis: 30px; width: 30px; height: 32px; }
+}
